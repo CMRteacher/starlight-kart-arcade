@@ -1,0 +1,26 @@
+{
+  "name": "Starlight Kart Arcade • La Profe PerdIA",
+  "short_name": "Starlight Kart Arcade",
+  "description": "Juego educativo de carreras estilo arcade 90s para Infantil y Primaria, adaptado a PDI, Tablet y Ordenador.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#070d26",
+  "theme_color": "#070d26",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
