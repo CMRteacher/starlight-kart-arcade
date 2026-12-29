@@ -267,65 +267,64 @@
   .drift-meter { width: 122px; height: 11px; background: #060c24; border: 2px solid #fff; overflow: hidden; box-shadow: 2px 2px 0 #000; }
   .drift-fill { height: 100%; width: 0%; background: #22d3ee; }
 
-  /* ===== 90s ARCADE 4-ARROW CURSORS FOR PDI & TABLET (1P) ===== */
+  /* ===== MANDO TÁCTIL ESTILO CONSOLA (IZQ: ◀ ▶ | DER: ▲ GAS, ▼ FRENO, 🎁, 🌀) ===== */
   #pdi-controls { position: absolute; inset: 0; pointer-events: none; z-index: 32; display: none; }
   #pdi-controls.active { display: block; }
   .dpad-wrap {
-    position: absolute; left: 20px; bottom: 88px; pointer-events: auto;
-    display: grid; grid-template-columns: repeat(3, auto); grid-template-rows: repeat(3, auto);
-    gap: 6px; align-items: center; justify-items: center;
+    position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom));
+    pointer-events: auto; display: flex; gap: 10px; align-items: flex-end;
   }
   .arrow-btn {
-    width: clamp(66px, 7vw, 88px); height: clamp(66px, 7vw, 88px);
-    border-radius: 10px; border: 4px solid #fff;
+    width: clamp(64px, 9.5vw, 94px); height: clamp(64px, 9.5vw, 94px);
+    border-radius: 14px; border: 4px solid #fff;
     background: linear-gradient(180deg, #1d4ed8 0%, #10205a 100%);
-    color: #ffcf25; font-family: 'Press Start 2P', monospace; font-size: clamp(22px, 2.5vw, 30px);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    color: #ffcf25; font-family: 'Press Start 2P', monospace; font-size: clamp(20px, 2.6vw, 30px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     cursor: pointer; touch-action: none;
     box-shadow: inset 3px 3px 0 rgba(255,255,255,0.4), inset -3px -3px 0 rgba(0,0,0,0.55), 4px 4px 0 #000;
     transition: transform 0.06s;
   }
   .arrow-btn span.sub { font-family: 'Chakra Petch', sans-serif; font-size: 10px; font-weight: 700; color: #fff; }
-  .arrow-btn.up { grid-column: 2; grid-row: 1; background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); color: #fff; }
-  .arrow-btn.left { grid-column: 1; grid-row: 2; }
-  .arrow-btn.right { grid-column: 3; grid-row: 2; }
-  .arrow-btn.down { grid-column: 2; grid-row: 3; background: linear-gradient(180deg, #ef233c 0%, #991b1b 100%); color: #fff; }
-  .arrow-btn.pressed { transform: scale(0.92); filter: brightness(1.35); border-color: #ffcf25; }
+  .arrow-btn.up { width: clamp(76px, 11vw, 108px); height: clamp(76px, 11vw, 108px); background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); color: #fff; }
+  .arrow-btn.down { background: linear-gradient(180deg, #ef233c 0%, #991b1b 100%); color: #fff; }
+  .arrow-btn.pressed { transform: scale(0.91); filter: brightness(1.35); border-color: #ffcf25; }
 
-  .pdi-pad-right { position: absolute; right: 20px; bottom: 96px; display: flex; gap: 12px; align-items: flex-end; pointer-events: auto; }
+  .pdi-pad-right {
+    position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: auto;
+  }
+  .pdi-row { display: flex; gap: 10px; align-items: flex-end; }
   .pdi-btn {
-    width: clamp(76px, 8vw, 102px); height: clamp(76px, 8vw, 102px);
-    border-radius: 10px; border: 4px solid #fff;
-    color: #fff; font-family: 'Press Start 2P', monospace; font-size: clamp(18px, 2vw, 26px);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    width: clamp(58px, 8.5vw, 84px); height: clamp(58px, 8.5vw, 84px);
+    border-radius: 12px; border: 3.5px solid #fff;
+    color: #fff; font-family: 'Press Start 2P', monospace; font-size: clamp(16px, 2vw, 24px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     cursor: pointer; touch-action: none; box-shadow: var(--bevel); transition: transform 0.06s;
   }
-  .pdi-btn span.sub { font-family: 'Chakra Petch', sans-serif; font-size: 11px; font-weight: 700; }
-  .pdi-btn.pressed { transform: scale(0.92); filter: brightness(1.3); }
+  .pdi-btn span.sub { font-family: 'Chakra Petch', sans-serif; font-size: 10px; font-weight: 700; }
+  .pdi-btn.pressed { transform: scale(0.91); filter: brightness(1.3); }
   .pdi-btn.drift { background: linear-gradient(180deg, #6366f1 0%, #312e81 100%); }
   .pdi-btn.item { background: linear-gradient(180deg, #ffcf25 0%, #d97706 100%); color: #111; }
 
-  /* ===== MODO DUELO PDI (4 FLECHAS EN CADA MITAD DE LA PIZARRA) ===== */
+  /* ===== MODO DUELO PDI (CADA MITAD: ◀ ▶ A LA IZQ | ▲ ▼ 🎁 A LA DER) ===== */
   #pdi-duel-controls { position: absolute; inset: 0; pointer-events: none; z-index: 32; display: none; }
   #pdi-duel-controls.active { display: block; }
-  .duel-half { position: absolute; bottom: 72px; width: 50%; padding: 0 12px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+  .duel-half { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); width: 50%; padding: 0 10px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
   .duel-half.left { left: 0; }
   .duel-half.right { right: 0; }
-  .duel-dpad {
-    pointer-events: auto; display: grid; grid-template-columns: repeat(3, auto); grid-template-rows: repeat(3, auto);
-    gap: 4px; align-items: center; justify-items: center;
-  }
-  .duel-dpad .arrow-btn { width: clamp(50px, 5.2vw, 68px); height: clamp(50px, 5.2vw, 68px); font-size: clamp(16px, 1.8vw, 22px); border-width: 3px; }
-  .duel-cluster { display: flex; gap: 8px; align-items: flex-end; pointer-events: auto; }
+  .duel-dpad { pointer-events: auto; display: flex; gap: 6px; align-items: flex-end; }
+  .duel-dpad .arrow-btn { width: clamp(48px, 6vw, 68px); height: clamp(48px, 6vw, 68px); font-size: clamp(15px, 1.8vw, 22px); border-width: 3px; }
+  .duel-cluster { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; pointer-events: auto; }
+  .duel-row { display: flex; gap: 6px; align-items: flex-end; }
   .duel-btn {
-    width: clamp(64px, 6.5vw, 84px); height: clamp(64px, 6.5vw, 84px);
-    border-radius: 10px; border: 3.5px solid #fff;
+    width: clamp(48px, 6vw, 68px); height: clamp(48px, 6vw, 68px);
+    border-radius: 10px; border: 3px solid #fff;
     background: linear-gradient(180deg, #ffcf25 0%, #d97706 100%); color: #111;
-    font-family: 'Press Start 2P', monospace; font-size: clamp(16px, 1.8vw, 22px);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-family: 'Press Start 2P', monospace; font-size: clamp(15px, 1.8vw, 20px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     cursor: pointer; touch-action: none; box-shadow: var(--bevel);
   }
-  .duel-btn span.sub { font-family: 'Chakra Petch', sans-serif; font-size: 10px; font-weight: 700; }
+  .duel-btn span.sub { font-family: 'Chakra Petch', sans-serif; font-size: 9px; font-weight: 700; }
   .duel-btn.pressed { transform: scale(0.9); filter: brightness(1.3); }
   .pick-toggle-btn { background: #1d4ed8; border: 2px solid #22d3ee; color: #fff; padding: 4px 10px; border-radius: 4px; font-family: 'Chakra Petch', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; }
   .pick-toggle-btn.p2 { background: #d90429; border-color: #ffcf25; }
@@ -550,42 +549,50 @@
     </div>
   </div>
 
-  <!-- PDI / TABLET 4-ARROW CURSORS + ACTIONS (1P) -->
+  <!-- MANDO TÁCTIL ESTILO CONSOLA (1P: IZQ ◀ ▶ | DER ▲ GAS, ▼ FRENO, 🎁, 🌀) -->
   <div id="pdi-controls">
     <div class="dpad-wrap">
-      <button class="arrow-btn up" id="pdi-gas">▲<span class="sub">GAS</span></button>
       <button class="arrow-btn left" id="pdi-left">◀<span class="sub">IZQ</span></button>
       <button class="arrow-btn right" id="pdi-right">▶<span class="sub">DER</span></button>
-      <button class="arrow-btn down" id="pdi-brake">▼<span class="sub">FRENO</span></button>
     </div>
     <div class="pdi-pad-right">
-      <button class="pdi-btn drift" id="pdi-drift">🌀<span class="sub">DERRAPE</span></button>
-      <button class="pdi-btn item" id="pdi-item">🎁<span class="sub">OBJETO</span></button>
+      <div class="pdi-row">
+        <button class="pdi-btn drift" id="pdi-drift">🌀<span class="sub">DERRAPE</span></button>
+        <button class="pdi-btn item" id="pdi-item">🎁<span class="sub">OBJETO</span></button>
+      </div>
+      <div class="pdi-row">
+        <button class="arrow-btn down" id="pdi-brake">▼<span class="sub">FRENO</span></button>
+        <button class="arrow-btn up" id="pdi-gas">▲<span class="sub">GAS</span></button>
+      </div>
     </div>
   </div>
 
-  <!-- PDI DUEL 2-PLAYER 4-ARROW CURSORS (LEFT=J1, RIGHT=J2) -->
+  <!-- MODO DUELO PDI (CADA MITAD: ◀ ▶ IZQ | ▲ GAS, ▼ FRENO, 🎁 DER) -->
   <div id="pdi-duel-controls">
     <div class="duel-half left">
       <div class="duel-dpad">
-        <button class="arrow-btn up" id="d1-gas">▲</button>
         <button class="arrow-btn left" id="d1-left">◀</button>
         <button class="arrow-btn right" id="d1-right">▶</button>
-        <button class="arrow-btn down" id="d1-brake">▼</button>
       </div>
       <div class="duel-cluster">
         <button class="duel-btn" id="d1-item">🎁<span class="sub">J1</span></button>
+        <div class="duel-row">
+          <button class="arrow-btn down" id="d1-brake" style="width:48px;height:48px;font-size:15px;">▼</button>
+          <button class="arrow-btn up" id="d1-gas" style="width:58px;height:58px;font-size:18px;">▲</button>
+        </div>
       </div>
     </div>
     <div class="duel-half right">
       <div class="duel-dpad">
-        <button class="arrow-btn up" id="d2-gas">▲</button>
         <button class="arrow-btn left" id="d2-left">◀</button>
         <button class="arrow-btn right" id="d2-right">▶</button>
-        <button class="arrow-btn down" id="d2-brake">▼</button>
       </div>
       <div class="duel-cluster">
         <button class="duel-btn" id="d2-item">🎁<span class="sub">J2</span></button>
+        <div class="duel-row">
+          <button class="arrow-btn down" id="d2-brake" style="width:48px;height:48px;font-size:15px;">▼</button>
+          <button class="arrow-btn up" id="d2-gas" style="width:58px;height:58px;font-size:18px;">▲</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2256,11 +2263,11 @@
     document.getElementById('mode-duel').classList.toggle('active-gold', duelMode);
   }
 
-  // PDI Mode Toggle
+  // Mando Táctil / PDI Toggle (ON by default on Mobile, Tablet & PDI!)
   function syncPDI() {
-    document.getElementById('btn-pdi').textContent = pdiMode ? '🖥️ Modo PDI: ON' : '🖥️ Modo PDI: OFF';
+    document.getElementById('btn-pdi').textContent = pdiMode ? '🎮 Mando Táctil: ON' : '🎮 Mando Táctil: OFF';
     document.getElementById('btn-pdi').classList.toggle('active-gold', pdiMode);
-    document.getElementById('btn-hud-pdi').textContent = pdiMode ? '🖥️ PDI: ON' : '🖥️ PDI: OFF';
+    document.getElementById('btn-hud-pdi').textContent = pdiMode ? '🎮 Táctil' : '🎮 OFF';
     document.getElementById('btn-hud-pdi').classList.toggle('on', pdiMode);
     const inRace = (state === 'countdown' || state === 'racing');
     pdiEl.classList.toggle('active', pdiMode && inRace && numPlayers === 1);
