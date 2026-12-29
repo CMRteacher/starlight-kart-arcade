@@ -1,4 +1,4 @@
-const CACHE_NAME = 'starlight-kart-arcade-v2';
+const CACHE_NAME = 'starlight-kart-arcade-v3';
 const CORE_ASSETS = [
   './index.html',
   './manifest.webmanifest',
